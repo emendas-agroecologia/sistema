@@ -1,6 +1,6 @@
 /* Emendas Agroecologia — guarda o sistema no aparelho para abrir e lançar sem internet (o que se lança vai pela fila quando a conexão volta).
    Suba VERSAO a cada mudança em js/, css/ ou index.html (o montar.js põe a mesma no ?v= da página). */
-const VERSAO = 'ea-v23';
+const VERSAO = 'ea-v24';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -79,7 +79,15 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return; /* o banco (Supabase) passa direto: nunca guarda resposta com dado */
   if (e.request.mode === 'navigate') {
-    e.respondWith(comPrazo(e.request, 3000).catch(() => caches.match('index.html')));
+    /* a simulação sem internet não cai no sistema de verdade: avisa (13/12/2026) */
+    const sim = /simulacao\.html$/.test(new URL(e.request.url).pathname);
+    e.respondWith(
+      comPrazo(e.request, sim ? 8000 : 3000).catch(() =>
+        sim
+          ? caches.match(e.request).then(r => r || new Response('<!doctype html><meta charset="utf-8"><title>Simulação</title><p>A simulação precisa de internet. <a href="./">Voltar ao sistema</a></p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
+          : caches.match('index.html')
+      )
+    );
     return;
   }
   /* a configuração (endereço e chave do banco) também pela internet primeiro: trocar o config.js sem subir a versão deixava o aparelho

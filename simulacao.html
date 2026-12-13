@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Política de conteúdo: só roda código deste endereço e só conversa com o banco (segunda barreira contra código injetado).
+     Ao ligar o banco, troque https://*.supabase.co pelo endereço exato do projeto. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://gqamaindgnivmygmsadd.supabase.co wss://gqamaindgnivmygmsadd.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Simulação · Emendas Agroecologia</title>
+<meta name="theme-color" content="#16294D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css?v=ea-v24">
+<script src="js/simulacao.js?v=ea-v24"></script>
+<script src="js/aparencia-cedo.js?v=ea-v24"></script>
+</head>
+<body>
+<!-- barra de acessibilidade (eMAG 3.1): primeiro item do Tab, aparece quando recebe o foco do teclado -->
+<div class="barra-acess" role="navigation" aria-label="Atalhos de acessibilidade"><div class="ba-in">
+ <ul><li><button type="button" data-atalho="conteudo" accesskey="1" aria-keyshortcuts="Alt+1">Ir para o conteúdo <kbd>1</kbd></button></li>
+  <li><button type="button" data-atalho="menu" accesskey="2" aria-keyshortcuts="Alt+2">Ir para o menu <kbd>2</kbd></button></li>
+  <li><button type="button" data-atalho="rodape" accesskey="4" aria-keyshortcuts="Alt+4">Ir para o rodapé <kbd>4</kbd></button></li></ul>
+ <ul><li><button type="button" data-contraste aria-pressed="false">Alto contraste</button></li><li><button type="button" data-aparencia>Aparência</button></li><li><button type="button" data-movimento aria-pressed="false">Parar animações</button></li></ul>
+</div></div>
+<div id="raiz"><div class="wrap bc-esq" role="status"><span class="so-leitor">Abrindo…</span><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<footer class="pe" id="rodape" tabindex="-1" role="contentinfo"><div class="wrap">
+ <span>IFRN Campus Apodi · emendas parlamentares de agroecologia urbana e periurbana · gestão financeira FUNCERN</span>
+ <span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto. <button type="button" data-contraste aria-pressed="false">Alto contraste</button> <span class="versao" id="versao"></span></span>
+</div></footer>
+<dialog id="dlg" aria-modal="true"></dialog>
+<dialog id="dlg2" aria-modal="true"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/tudo.js?v=ea-v24"></script>
+</body>
+</html>
