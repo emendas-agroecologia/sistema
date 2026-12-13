@@ -1,0 +1,130 @@
+/* Emendas Agroecologia — guarda o sistema no aparelho para abrir e lançar sem internet (o que se lança vai pela fila quando a conexão volta).
+   Suba VERSAO a cada mudança em js/, css/ ou index.html (o montar.js põe a mesma no ?v= da página). */
+const VERSAO = 'ea-v17';
+const ARQUIVOS = [
+  './',
+  'index.html',
+  'css/app.css?v=' + VERSAO,
+  'js/config.js?v=' + VERSAO,
+  'js/aparencia-cedo.js?v=' + VERSAO,
+  'js/tudo.js?v=' + VERSAO,
+  'js/api-demo.js?v=' + VERSAO,
+  'js/vendor/supabase-2.117.2.js',
+  'assets/icon-192.png',
+  'assets/icone.svg',
+  'manifest.webmanifest',
+  'assets/fontes/lexend-latin-wght-normal.woff2',
+  'assets/fontes/manrope-marca-700.woff2'
+];
+self.addEventListener('install', e =>
+  e.waitUntil(
+    caches
+      .open(VERSAO)
+      .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  )
+);
+self.addEventListener('activate', e =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  )
+);
+/* só guarda resposta de verdade do próprio site (portal de wi-fi de hotel ou praça redireciona e ficaria no lugar da página) */
+const guardar = (req, r) => {
+  if (r && r.ok && !r.redirected && r.type === 'basic') {
+    const c = r.clone();
+    caches.open(VERSAO).then(x => x.put(req, c));
+  }
+  return r;
+};
+/* a página: internet com prazo de 3 s (pega versão nova); sem sinal, abre a guardada */
+const comPrazo = (req, ms) =>
+  new Promise((ok, falha) => {
+    let feito = false;
+    const t = setTimeout(
+      () =>
+        caches.match(req).then(r => {
+          if (r && !feito) {
+            feito = true;
+            ok(r);
+          }
+        }),
+      ms
+    );
+    fetch(req)
+      .then(r => {
+        clearTimeout(t);
+        guardar(req, r);
+        if (!feito) {
+          feito = true;
+          ok(r);
+        }
+      })
+      .catch(() => {
+        clearTimeout(t);
+        caches.match(req).then(r => {
+          if (!feito) {
+            feito = true;
+            r ? ok(r) : falha();
+          }
+        });
+      });
+  });
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url);
+  if (u.origin !== location.origin) return; /* o banco (Supabase) passa direto: nunca guarda resposta com dado */
+  if (e.request.mode === 'navigate') {
+    e.respondWith(comPrazo(e.request, 3000).catch(() => caches.match('index.html')));
+    return;
+  }
+  /* a configuração (endereço e chave do banco) também pela internet primeiro: trocar o config.js sem subir a versão deixava o aparelho
+     preso na demonstração (segunda auditoria, 23/11) */
+  if (/\/js\/config\.js$/.test(u.pathname)) {
+    e.respondWith(comPrazo(e.request, 3000).catch(() => caches.match(e.request)));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(x => guardar(e.request, x))));
+});
+
+/* avisos no celular (04_aparelhos_avisos_posicao.sql + função "avisos"): o servidor manda só { titulo, corpo, tag }, sem nome nem valor.
+   Tocar no aviso abre o sistema (ou traz para a frente a janela já aberta). */
+self.addEventListener('push', e => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch (x) {
+    d = { corpo: e.data ? e.data.text() : '' };
+  }
+  const op = {
+    body: String(d.corpo || '').slice(0, 200),
+    icon: 'assets/icon-192.png',
+    badge: 'assets/icon-192.png',
+    data: { url: './' },
+    lang: 'pt-BR'
+  };
+  if (d.tag) {
+    op.tag = String(d.tag).slice(0, 60);
+    op.renotify = true;
+  } /* o mesmo assunto troca o aviso anterior em vez de empilhar */
+  const titulo = String(d.titulo || 'Emendas Agroecologia').slice(0, 60);
+  e.waitUntil(
+    self.registration
+      .showNotification(titulo, op)
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then(l => l.forEach(c => c.postMessage({ chegouAviso: true, titulo, corpo: op.body, tag: op.tag || '' })))
+  );
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+      const j = l.find(c => c.url.startsWith(self.registration.scope));
+      if (j) return j.focus();
+      return self.clients.openWindow((e.notification.data && e.notification.data.url) || './');
+    })
+  );
+});
