@@ -242,19 +242,20 @@ section.bloco.fundo{background:var(--fundo-2)}
 @media (max-width:520px){.cta .acoes .btn{flex:1 1 100%}}
 .cta p{color:var(--claro-2);margin:24px auto 0;max-width:34em}
 
-footer{padding:48px 0 48px;background:var(--fundo-2);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md);text-align:center}
-footer .wrap{display:grid;gap:24px;justify-items:center}
+/* rodapé no desenho do da divulgação do Manejo Sanitário (14/12/2026): marca e nome à esquerda, instituições e LGPD à direita, fio, e embaixo
+   os caminhos da página espalhados na largura, com o Alto contraste no fim */
+footer{padding:48px 0;background:var(--fundo-2);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md)}
+footer .rp-cima{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 48px;padding-bottom:32px;border-bottom:2px solid var(--fundo-3)}
+footer .rp-marca{display:flex;align-items:center;gap:16px}
+footer .rp-marca img{width:48px;height:48px;display:block}
 footer b{display:block;color:var(--claro);font:700 var(--t-xl)/1.2 var(--fonte-marca);margin-bottom:4px}
-footer .fm{display:grid;gap:8px;justify-items:center}
-footer .fd{max-width:46ch;font-size:var(--t-sm);line-height:1.5;display:grid;gap:8px;justify-items:center;padding-top:24px;border-top:1px solid var(--linha)}
-footer .fd span:first-child{color:var(--claro);font-size:var(--t-md)}
-footer button{margin-top:12px;min-height:40px;padding:8px 16px;border:1px solid var(--apagado);border-radius:0;background:transparent;color:var(--claro);font:inherit;font-size:var(--t-sm);cursor:pointer}
-@media (min-width:700px){
-  footer{text-align:left}
-  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;justify-items:stretch;align-items:start}
-  footer .fm{justify-items:start}
-  footer .fd{max-width:none;justify-items:start;padding:0 0 0 32px;border-top:0;border-left:1px solid var(--linha)}
-}
+footer .rp-dir{display:grid;gap:8px;text-align:right;justify-items:end}
+footer .rp-dir span:first-child{color:var(--claro)}
+footer .rp-dir span+span{font-size:var(--t-sm)}
+footer .rp-baixo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin:24px 0 0;padding:0 0 48px;list-style:none}
+footer .rp-baixo a,footer .rp-baixo button{color:var(--claro);font:inherit;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:8px 0;min-height:var(--alvo);cursor:pointer}
+footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
+@media (max-width:720px){footer .rp-dir{text-align:left;justify-items:start}footer .rp-baixo{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}}
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
 @keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
@@ -482,8 +483,17 @@ footer button{margin-top:12px;min-height:40px;padding:8px 16px;border:1px solid 
 
 <footer id="rodape" tabindex="-1">
   <div class="wrap">
-    <div class="fm"><b>Emendas Agroecologia</b><span>Agroecologia urbana e periurbana e quintais produtivos</span></div>
-    <div class="fd"><span>IFRN Campus Apodi · MDA · FUNCERN</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span><span><button type="button" data-contraste-bt aria-pressed="false">Alto contraste</button></span></div>
+    <div class="rp-cima">
+      <div class="rp-marca"><img src="assets/marca.svg" alt="" width="48" height="48"><div><b>Emendas Agroecologia</b><span>Agroecologia urbana e quintais no IFRN Campus Apodi</span></div></div>
+      <div class="rp-dir"><span>IFRN Campus Apodi · MDA · FUNCERN</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    </div>
+    <ul class="rp-baixo" aria-label="Caminhos">
+      <li><a href="./">Entrar no sistema</a></li>
+      <li><a href="simulacao.html">Experimentar sem cadastro</a></li>
+      <li><a href="#campo">O que o sistema faz</a></li>
+      <li><a href="#inicio">Voltar ao início</a></li>
+      <li><button type="button" data-contraste-bt aria-pressed="false">Alto contraste</button></li>
+    </ul>
   </div>
 </footer>
 
