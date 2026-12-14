@@ -1,2 +1,6 @@
-{ "name": "Emendas Agroecologia · Campus Apodi", "short_name": "Emendas", "start_url": "./", "display": "standalone", "background_color": "#F1F3F6", "theme_color": "#16294D", "lang": "pt-BR",
-  "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }
+{ "id": "./", "name": "Emendas Agroecologia · Campus Apodi", "short_name": "Emendas", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#16294D", "theme_color": "#16294D", "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ] }
