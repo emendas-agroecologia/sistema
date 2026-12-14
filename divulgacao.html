@@ -13,7 +13,6 @@
      Manejo Sanitário adaptado"): o desenho da página do Mulheres & Quintais (abertura com o mapa de pontos do RN, capítulos numerados, a linha
      do caminho que acende ao rolar) dentro do design system do Emendas: paleta Anil e folha no fundo escuro, letra Barlow, cantos retos, sem
      sombra nem degradê, texto em caixa normal, movimento curto. Gerada por montar.js. -->
-<script>try { if (localStorage.getItem('ea-contraste') === 'alto') document.documentElement.setAttribute('data-contraste', ''); } catch (e) {}</script>
 <style>
 /* Base Campus Apodi 0.2.1 — gerado pelo núcleo comum (pecas/base.js); não edite aqui: mude no núcleo. */
 :root{
@@ -41,16 +40,6 @@ table,.num{font-variant-numeric:tabular-nums}
   --mapa-mun:#161D2A; --mapa-borda:#2A3446; --estado:#1B2538; --estado-borda:#C4D5F5;
   color-scheme:dark;
 }
-:root[data-contraste]{
-  --fundo:#000000; --fundo-2:#000000; --fundo-3:#FFFFFF; --claro:#FFFFFF; --claro-2:#FFFFFF; --apagado:#FFFFFF;
-  --anil:#FFFF00; --anil-2:#FFFF00; --folha:#FFFF00; --lilas:#00FFFF; --linha:#FFFFFF; --foco:#00FFFF;
-  --mapa-mun:#000000; --mapa-borda:#FFFFFF; --estado:#000000; --estado-borda:#FFFFFF;
-}
-:root[data-contraste] a:not(.btn):not(.ba){text-decoration:underline}
-:root[data-contraste] .grad{color:var(--anil)}
-:root[data-contraste] .hero::before{display:none}
-:root[data-contraste] footer .rp-marca img{filter:brightness(0) invert(1)}
-:root[data-contraste] .topo.rolou{backdrop-filter:none;border-bottom:2px solid var(--linha)}
 
 *{box-sizing:border-box}
 html{scroll-padding-top:48px;background:var(--fundo)}
@@ -66,13 +55,12 @@ a{color:var(--anil-2)}
 .rotulo{display:inline-flex;align-items:center;gap:12px;font-size:var(--t-md);font-weight:600;color:var(--folha)}
 .rotulo::before{content:"";width:28px;height:2px;background:var(--folha);flex:none}
 
-/* barra de acessibilidade do eMAG: guardada até o primeiro Tab; Alt+1 conteúdo, Alt+2 menu, Alt+4 rodapé; alto contraste */
+/* barra de atalhos do eMAG: guardada até o primeiro Tab; Alt+1 conteúdo, Alt+2 menu, Alt+4 rodapé (o alto contraste saiu desta página em 14/12/2026, decisão do Diretor-Geral; continua no sistema) */
 .barra-acess{position:absolute;left:0;right:0;top:0;z-index:100;transform:translateY(-110%);background:var(--fundo-2);padding:8px 0}
 .barra-acess:focus-within{transform:none}
 .barra-acess ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .barra-acess .ba{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:2px solid var(--claro);border-radius:0;background:transparent;color:var(--claro);font:inherit;font-size:var(--t-md);text-decoration:none;cursor:pointer}
 .barra-acess kbd{font:inherit;font-size:var(--t-sm);font-weight:600;padding:0 8px;border:1px solid currentColor;border-radius:0}
-.barra-acess .ba-c{margin-left:auto}
 
 /* menu fixo: transparente sobre a abertura, vidro escuro depois de rolar */
 .topo{position:sticky;top:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
@@ -244,7 +232,7 @@ section.bloco.fundo{background:var(--fundo-2)}
 .cta p{color:var(--claro-2);margin:24px auto 0;max-width:34em}
 
 /* rodapé no desenho do da divulgação do Manejo Sanitário (14/12/2026): marca e nome à esquerda, instituições e LGPD à direita, fio, e embaixo
-   os caminhos da página espalhados na largura, com o Alto contraste no fim */
+   os caminhos da página espalhados na largura */
 footer{padding:48px 0;background:var(--fundo-2);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md)}
 footer .rp-cima{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 48px;padding-bottom:32px;border-bottom:2px solid var(--fundo-3)}
 footer .rp-marca{display:flex;align-items:center;gap:16px}
@@ -295,7 +283,6 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   <li><a class="ba" href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1">Ir para o conteúdo <kbd>1</kbd></a></li>
   <li><a class="ba" href="#menu" accesskey="2" aria-keyshortcuts="Alt+2">Ir para o menu <kbd>2</kbd></a></li>
   <li><a class="ba" href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4">Ir para o rodapé <kbd>4</kbd></a></li>
-  <li class="ba-c"><button type="button" class="ba" data-contraste-bt aria-pressed="false">Alto contraste</button></li>
 </ul></div></nav>
 <header class="topo" id="topo">
   <div class="wrap">
@@ -493,7 +480,6 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
       <li><a href="simulacao.html">Experimentar sem cadastro</a></li>
       <li><a href="#campo">O que o sistema faz</a></li>
       <li><a href="#inicio">Voltar ao início</a></li>
-      <li><button type="button" data-contraste-bt aria-pressed="false">Alto contraste</button></li>
     </ul>
   </div>
 </footer>
@@ -510,17 +496,7 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   if (calmo) raiz.classList.add('calmo');
   var enfeite = fino && calmo; /* magnético, brilho, inclinação e mira só com mouse e sem "reduzir movimento" */
 
-  /* alto contraste com a mesma chave do sistema (ea-contraste) e Alt+1, Alt+2, Alt+4 */
-  var cbts = [].slice.call(document.querySelectorAll('[data-contraste-bt]'));
-  function marcarContraste() { var c = raiz.hasAttribute('data-contraste'); cbts.forEach(function (b) { b.setAttribute('aria-pressed', c ? 'true' : 'false'); }); }
-  cbts.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = !raiz.hasAttribute('data-contraste'); if (c) raiz.setAttribute('data-contraste', ''); else raiz.removeAttribute('data-contraste');
-      try { localStorage.setItem('ea-contraste', c ? 'alto' : 'normal'); } catch (e) {}
-      marcarContraste(); if (mapa) mapa.refazer();
-    });
-  });
-  marcarContraste();
+  /* Alt+1, Alt+2, Alt+4 */
   function irPara(id) { var a = document.getElementById(id); if (!a) return; a.scrollIntoView({ block: 'start' }); a.focus({ preventScroll: true }); }
   [].slice.call(document.querySelectorAll('.barra-acess a[href^="#"]')).forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); irPara(a.getAttribute('href').slice(1)); });
@@ -532,7 +508,7 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   });
 
   /* o mapa de pontos da abertura: o RN em pontos, o território do Campus Apodi em verde, a sede e os municípios dos quintais acesos e a
-     rede entre eles. Uma linha de leitura atravessa o mapa e acende os pontos; parado com "reduzir movimento", no alto contraste e fora da tela. */
+     rede entre eles. Uma linha de leitura atravessa o mapa e acende os pontos; parado com "reduzir movimento" e fora da tela. */
   var mapa = (function () {
     var cv = document.getElementById('mapa'); if (!cv || !cv.getContext) return null;
     var d; try { d = JSON.parse(atob(cv.getAttribute('data-mapa').replace('base64,', ''))); } catch (e) { return null; }
@@ -542,8 +518,7 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
     var ctx = cv.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
     var esc = 1, ox = 0, oy = 0, dpr = 1, cor = {}, visivel = true, rodando = false, t0 = 0, quadro = 0;
     function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim(); }
-    function contraste() { return raiz.hasAttribute('data-contraste'); }
-    function parado() { return !calmo || contraste(); }
+    function parado() { return !calmo; }
     function px(i) { return ox + (i + 0.5) * esc; }
     function py(j) { return oy + (j + 0.5) * esc; }
     function medir() {
@@ -569,7 +544,7 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
       var rp = Math.max(0.8 * dpr, esc * 0.22);
       for (var n = 0; n < pts.length; n++) {
         var p = pts[n];
-        bctx.globalAlpha = p[2] === 2 ? (contraste() ? 0.9 : 0.85) : (contraste() ? 0.55 : 0.5);
+        bctx.globalAlpha = p[2] === 2 ? 0.85 : 0.5;
         bctx.fillStyle = p[2] === 2 ? cor.folha : cor.apagado;
         bctx.beginPath(); bctx.arc(px(p[0]), py(p[1]), rp, 0, 6.2832); bctx.fill();
       }
@@ -613,7 +588,7 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
         }
         var gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 4.5);
         gl.addColorStop(0, cc); gl.addColorStop(1, 'transparent');
-        ctx.globalAlpha = contraste() ? 0 : 0.5; ctx.fillStyle = gl; ctx.fillRect(cx - r0 * 5, cy - r0 * 5, r0 * 10, r0 * 10);
+        ctx.globalAlpha = 0.5; ctx.fillStyle = gl; ctx.fillRect(cx - r0 * 5, cy - r0 * 5, r0 * 10, r0 * 10);
         ctx.globalAlpha = 1; ctx.fillStyle = cc; ctx.fillRect(cx - r0, cy - r0, r0 * 2, r0 * 2);
       });
     }
