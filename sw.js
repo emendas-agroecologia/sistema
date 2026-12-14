@@ -1,6 +1,6 @@
 /* Emendas Agroecologia — guarda o sistema no aparelho para abrir e lançar sem internet (o que se lança vai pela fila quando a conexão volta).
    Suba VERSAO a cada mudança em js/, css/ ou index.html (o montar.js põe a mesma no ?v= da página). */
-const VERSAO = 'ea-v36';
+const VERSAO = 'ea-v37';
 const ARQUIVOS = [
   './',
   'index.html',
