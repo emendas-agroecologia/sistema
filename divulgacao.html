@@ -273,6 +273,20 @@ footer .rp-baixo{display:flex;flex-wrap:wrap;justify-content:center;align-items:
 footer .rp-baixo a,footer .rp-baixo button{color:var(--claro);font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;background:none;border:0;padding:8px 0;min-height:var(--alvo);cursor:pointer}
 footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
 @media (max-width:480px){footer .rp-marca{gap:16px}footer .rp-marca img{width:44px;height:44px}footer .rp-baixo{gap:4px 24px}}
+/* 15/12/2026: mesma disposição do rodapé do sistema — duas linhas a partir de 700 px, coluna centralizada no celular em pé */
+@media (max-width:699px){footer .rp-baixo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:0 16px;width:100%}footer .rp-baixo li{display:flex;justify-content:center}}
+@media (min-width:700px){
+  footer{padding:48px 0}
+  footer .wrap{max-width:1180px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m acs" "i l";justify-items:stretch;text-align:left;gap:0}
+  footer .rp-dir{display:contents}
+  footer .rp-marca{grid-area:m;justify-content:flex-start;border-bottom:0;padding-bottom:24px;width:auto}
+  footer .rp-baixo{grid-area:acs;justify-content:flex-end;align-self:center;margin:0 0 24px;padding-left:32px;gap:4px 24px}
+  footer .rp-dir span{border-top:2px solid var(--linha);padding-top:24px}
+  footer .rp-dir span:first-child{grid-area:i}
+  footer .rp-dir span+span{grid-area:l;text-align:right;padding-left:32px}
+}
+@media (min-width:700px) and (max-width:1023px){footer .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"m" "acs" "i" "l"}footer .rp-baixo{justify-content:flex-start}footer .rp-dir span+span{border-top:0;padding-top:8px;padding-left:0;text-align:left}footer .rp-baixo{padding-left:0}}
+@media (min-width:700px) and (max-height:500px){footer{padding:24px 0}footer .rp-marca{padding-bottom:16px}footer .rp-baixo{margin-bottom:16px}footer .rp-dir span{padding-top:16px}}
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
 @keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
