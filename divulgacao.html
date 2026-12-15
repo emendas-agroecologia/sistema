@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#17382A">
+<meta name="theme-color" content="#16294D">
 <link rel="icon" href="assets/app-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/app-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,6 +141,11 @@ a{color:var(--anil-2)}
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
   .hero h1{font-size:clamp(28px,8.4cqi,46px)}
 }
+
+/* cabeçalho e rodapé no azul-marinho do sistema (15/12/2026, diretor-geral: "cabeçalho e rodapé em outra cor" → azul do sistema); a
+   abertura e o convite final ficam no verde-floresta. O cabeçalho tem a cor sempre, também sobre a abertura */
+.topo,footer{--fundo:#16294D; --fundo-2:#1C3260; --fundo-3:#3A5285; --claro-2:#D3DBE8; --apagado:#B9C6DC}
+.topo,.topo.rolou{background:var(--fundo);border-bottom-color:var(--linha);backdrop-filter:none}
 
 /* seções claras: as cores das telas do sistema (fundo #F1F3F6, cartões brancos, texto #141B26, ação #1F3F75, emendas #1C7538 e #7A3F8C) */
 .num,section.bloco{--fundo:#F1F3F6; --fundo-2:#E5E9EF; --fundo-3:#CDD4DE; --claro:#141B26; --claro-2:#3B4453; --apagado:#47505E;
