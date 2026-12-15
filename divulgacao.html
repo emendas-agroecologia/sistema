@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0F1511">
+<meta name="theme-color" content="#16294D">
 <link rel="icon" href="assets/app-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/app-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,9 +36,11 @@ table,.num{font-variant-numeric:tabular-nums}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fontes/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Marca";font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fontes/barlow-latin-700-normal.woff2) format("woff2")}
 :root{
-  --fundo:#0E121A; --fundo-2:#171D28; --fundo-3:#313A4A; --claro:#E6EAF1; --claro-2:#C3CAD6; --apagado:#A7B0C0;
-  --anil:#9DB8EE; --anil-2:#C4D5F5; --folha:#8FD18A; --lilas:#CFA0DC; --linha:rgba(230,234,241,.16); --foco:#8FD18A;
-  --mapa-mun:#161D2A; --mapa-borda:#2A3446; --estado:#1B2538; --estado-borda:#C4D5F5;
+  /* 15/12/2026 (diretor-geral: "parece muito escura" e "de acordo com o resto do sistema"): o escuro é o azul-marinho do cabeçalho e do
+     menu do sistema (#16294D) e as seções do meio (.claro) usam as cores claras das telas do sistema */
+  --fundo:#16294D; --fundo-2:#1C3260; --fundo-3:#3A5285; --claro:#FFFFFF; --claro-2:#D3DBE8; --apagado:#B9C6DC;
+  --anil:#FFFFFF; --anil-2:#FFFFFF; --folha:#8FD18A; --lilas:#D7AEE3; --linha:rgba(255,255,255,.2); --foco:#8FD18A;
+  --mapa-mun:#1C3260; --mapa-borda:#3A5285; --estado:#1C3260; --estado-borda:#B9C6DC;
   color-scheme:dark;
 }
 
@@ -140,6 +142,15 @@ a{color:var(--anil-2)}
   .hero h1{font-size:clamp(28px,8.4cqi,46px)}
 }
 
+/* seções claras: as cores das telas do sistema (fundo #F1F3F6, cartões brancos, texto #141B26, ação #1F3F75, emendas #1C7538 e #7A3F8C) */
+.num,section.bloco{--fundo:#F1F3F6; --fundo-2:#E5E9EF; --fundo-3:#CDD4DE; --claro:#141B26; --claro-2:#3B4453; --apagado:#47505E;
+  --anil:#1F3F75; --anil-2:#1F3F75; --folha:#1C7538; --lilas:#7A3F8C; --linha:#CDD4DE; --foco:#1F3F75;
+  --mapa-mun:#E5E9EF; --mapa-borda:#B6C0CE; --estado:#E5E9EF; --estado-borda:#47505E; --cartao:#FFFFFF; --aparelho:#141B26; color:var(--claro); color-scheme:light}
+section.bloco .cartao,section.bloco .emenda{background:var(--cartao)}
+section.bloco .celular{border-color:var(--aparelho);background:var(--aparelho);outline-color:var(--aparelho)}
+.mapa .terr{fill:color-mix(in srgb,var(--folha) 12%,transparent)}
+.mapa text{stroke:var(--fundo)}
+
 /* números */
 .num{border-block:1px solid var(--linha);background:var(--fundo)}
 .num ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -150,9 +161,8 @@ a{color:var(--anil-2)}
 @media (max-width:720px){.num ul{grid-template-columns:repeat(2,1fr)}.num li:nth-child(3){border-left:0}.num li:nth-child(n+3){border-top:1px solid var(--linha)}.num li{padding:24px 16px}}
 
 /* capítulos */
-section.bloco{position:relative;padding:48px 0;overflow:hidden}
+section.bloco{position:relative;padding:48px 0;overflow:hidden;background:var(--fundo)}
 section.bloco.fundo{background:var(--fundo-2)}
-.cap{position:absolute;right:max(20px,calc(50% - 600px));top:56px;font-size:clamp(96px,16vw,220px);font-weight:600;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--fundo-3);pointer-events:none;user-select:none;z-index:0}
 .bloco .wrap{position:relative;z-index:1}
 .bloco h2{font-size:clamp(28px,3.4vw,46px);margin:16px 0 16px;max-width:16em}
 .bloco .sub{color:var(--claro-2);font-size:var(--t-lg);max-width:36em}
@@ -225,6 +235,17 @@ section.bloco.fundo{background:var(--fundo-2)}
 .emenda ul b{display:inline-block;min-width:3.2ch;color:var(--claro);font-variant-numeric:tabular-nums}
 .emenda .onde{margin:16px 0 0;font-size:var(--t-sm);color:var(--apagado)}
 
+/* para quem: as três frentes lado a lado, cada uma com três itens */
+.pq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--fundo-3);border:2px solid var(--fundo-3)}
+@media (max-width:900px){.pq{grid-template-columns:1fr}}
+.pq-c{background:var(--cartao);padding:32px;border-top:4px solid var(--anil)}
+.pq-c h3{font-size:var(--t-xl);margin:0 0 4px}
+.pq-s{color:var(--apagado);font-size:var(--t-md);margin:0 0 24px}
+.pq-c ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pq-c li{color:var(--claro-2);font-size:var(--t-md);padding-left:16px;border-left:2px solid var(--fundo-3)}
+.pq-c li b{display:block;color:var(--claro);font-size:var(--t-base);margin-bottom:2px}
+.pq-c[id]{scroll-margin-top:84px}
+
 /* chamada final */
 .cta{position:relative;padding:48px 0;text-align:center;overflow:hidden;isolation:isolate;border-top:1px solid var(--linha)}
 .cta h2{max-width:15em;margin-inline:auto;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.035em}
@@ -234,18 +255,19 @@ section.bloco.fundo{background:var(--fundo-2)}
 
 /* rodapé no desenho do da divulgação do Manejo Sanitário (14/12/2026): marca e nome à esquerda, instituições e LGPD à direita, fio, e embaixo
    os caminhos da página espalhados na largura */
-footer{padding:48px 0;background:var(--fundo-2);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md)}
-footer .rp-cima{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 48px;padding-bottom:32px;border-bottom:2px solid var(--fundo-3)}
-footer .rp-marca{display:flex;align-items:center;gap:16px}
-footer .rp-marca img{width:48px;height:48px;display:block}
-footer b{display:block;color:var(--claro);font:700 var(--t-xl)/1.2 var(--fonte-marca);margin-bottom:4px}
-footer .rp-dir{display:grid;gap:8px;text-align:right;justify-items:end}
+footer{padding:48px 0;background:var(--fundo);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md)}
+footer .wrap{display:grid;justify-items:center;text-align:center;gap:16px;max-width:880px}
+footer .rp-cima{display:contents}
+footer .rp-marca{display:flex;align-items:center;justify-content:center;gap:24px;text-align:left;padding-bottom:32px;border-bottom:2px solid var(--linha);width:100%}
+footer .rp-marca img{width:56px;height:56px;display:block}
+footer b{display:block;color:var(--claro);font:600 var(--t-xl)/1.15 var(--fonte-marca);margin-bottom:8px}
+footer .rp-dir{display:grid;gap:16px;justify-items:center;margin-top:8px}
 footer .rp-dir span:first-child{color:var(--claro)}
 footer .rp-dir span+span{font-size:var(--t-sm)}
-footer .rp-baixo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin:24px 0 0;padding:0 0 48px;list-style:none}
-footer .rp-baixo a,footer .rp-baixo button{color:var(--claro);font:inherit;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:8px 0;min-height:var(--alvo);cursor:pointer}
+footer .rp-baixo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 32px;margin:8px 0 0;padding:0;list-style:none}
+footer .rp-baixo a,footer .rp-baixo button{color:var(--claro);font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;background:none;border:0;padding:8px 0;min-height:var(--alvo);cursor:pointer}
 footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
-@media (max-width:720px){footer .rp-dir{text-align:left;justify-items:start}footer .rp-baixo{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}}
+@media (max-width:480px){footer .rp-marca{gap:16px}footer .rp-marca img{width:44px;height:44px}footer .rp-baixo{gap:4px 24px}}
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
 @keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
@@ -339,7 +361,6 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   </section>
 
   <section class="bloco" id="campo">
-    <span class="cap" aria-hidden="true">01</span>
     <div class="wrap">
       <p class="rotulo rev">No dia a dia</p>
       <h2 class="rev">Feito para o trabalho no campo.</h2>
@@ -356,7 +377,6 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   </section>
 
   <section class="bloco fundo" id="caminho">
-    <span class="cap" aria-hidden="true">02</span>
     <div class="wrap">
       <p class="rotulo rev">O caminho de cada unidade</p>
       <h2 class="rev">Cada etapa registrada, do diagnóstico à avaliação.</h2>
@@ -378,7 +398,6 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
   </section>
 
   <section class="bloco" id="emendas">
-    <span class="cap" aria-hidden="true">03</span>
     <div class="wrap">
       <p class="rotulo rev">As emendas</p>
       <h2 class="rev">Dois planos de trabalho, um só território.</h2>
@@ -418,43 +437,16 @@ footer .rp-baixo a:hover,footer .rp-baixo button:hover{color:var(--folha)}
     </div>
   </section>
 
-  <section class="bloco fundo" id="equipe">
-    <span class="cap" aria-hidden="true">04</span>
+  <section class="bloco fundo" id="perfis">
     <div class="wrap">
-      <p class="rotulo rev">Equipe de campo</p>
-      <h2 class="rev">Registrar rápido e sem refazer.</h2>
-      <div class="grade">
-        <article class="cartao rev" data-tilt><h3>Visita com posição e fotos</h3><p>A posição entra sozinha na visita, com as fotos do que foi feito.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Kit, manejo e venda</h3><p>Entrega dos kits, plano de manejo, criações e a venda do que sobra.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Oficinas com presença</h3><p>A lista de presença conta as pessoas em formação, sem repetir ninguém.</p></article>
+      <p class="rotulo rev">Para quem</p>
+      <h2 class="rev">Cada pessoa vê o que precisa.</h2>
+      <div class="pq">
+        <div class="pq-c rev" id="equipe"><h3>Equipe de campo</h3><p class="pq-s">Registrar rápido e sem refazer.</p><ul><li><b>Visita com posição e fotos</b>A posição entra sozinha, com as fotos do que foi feito.</li><li><b>Kit, manejo e venda</b>Entrega dos kits, plano de manejo, criações e a venda do que sobra.</li><li><b>Oficinas com presença</b>Cada pessoa contada uma vez, sem repetir ninguém.</li></ul></div>
+        <div class="pq-c rev" id="gestao" style="--atraso:.06s"><h3>Gestão das emendas</h3><p class="pq-s">Metas, pagamentos e prestação de contas num lugar só.</p><ul><li><b>Metas em tempo real</b>Cada visita, kit e oficina conta na meta, com o previsto até hoje.</li><li><b>Pagamento com aval</b>Quem pede não dá o próprio aval; o pago entra pela planilha da FUNCERN.</li><li><b>Relatório pronto</b>Metas, atividades e financeiro do mês, em PDF.</li></ul></div>
+        <div class="pq-c rev" id="parceiros" style="--atraso:.12s"><h3>Parceiros e ministério</h3><p class="pq-s">Transparência, sem expor ninguém.</p><ul><li><b>MDA em tempo real</b>SAF e SEAB consultam metas, financeiro e relatórios, sem nome nem CPF.</li><li><b>Fiscal do contrato</b>Acompanha a execução e os pagamentos com o mesmo número da equipe.</li><li><b>Cada perfil, o seu painel</b>Coordenação, núcleos, técnicos, auxiliar, bolsistas, fiscal e MDA.</li></ul></div>
       </div>
       <p class="nota rev"><b>Consentimento primeiro.</b> O cadastro de cada unidade guarda o termo assinado pela família.</p>
-    </div>
-  </section>
-
-  <section class="bloco" id="gestao">
-    <span class="cap" aria-hidden="true">05</span>
-    <div class="wrap">
-      <p class="rotulo rev">Gestão das emendas</p>
-      <h2 class="rev">Metas, pagamentos e prestação de contas num lugar só.</h2>
-      <div class="grade">
-        <article class="cartao rev" data-tilt><span class="n">01</span><h3>Metas em tempo real</h3><p>Cada visita, kit e oficina conta na meta, com o previsto até hoje e o que pede atenção.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">02</span><h3>Pagamento com aval</h3><p>Quem pede não dá o próprio aval; o pago entra pela planilha da FUNCERN, sem digitar de novo.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.12s"><span class="n">03</span><h3>Relatório pronto</h3><p>Metas, atividades e financeiro do mês, para imprimir ou compartilhar em PDF.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco fundo" id="parceiros">
-    <span class="cap" aria-hidden="true">06</span>
-    <div class="wrap">
-      <p class="rotulo rev">Parceiros e ministério</p>
-      <h2 class="rev">Transparência, sem expor ninguém.</h2>
-      <div class="grade">
-        <article class="cartao rev" data-tilt><h3>MDA em tempo real</h3><p>SAF e SEAB consultam metas, financeiro e relatórios, sem nome nem CPF de ninguém.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Fiscal do contrato</h3><p>Acompanha a execução e os pagamentos com o mesmo número que a equipe vê.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Cada perfil, o seu painel</h3><p>Coordenação, núcleos, técnicos, auxiliar, bolsistas, fiscal e MDA.</p></article>
-      </div>
     </div>
   </section>
 
