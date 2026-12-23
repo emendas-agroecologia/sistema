@@ -4,5 +4,5 @@
 window.EA_CONFIG = {
   supabaseUrl: 'https://gqamaindgnivmygmsadd.supabase.co',
   supabaseKey: 'sb_publishable_B3ZqzOOyXhTYFnYoRocJSQ_5sW5Y4oC',
-  vapidPublica: ''
+  vapidPublica: 'BMI1l0ZChkUj71u0Ixibe81uEsAQw5z2c3bxDv93bvcvrdQ34Qi8tl8uNfJSxhCwc6PkPTHoHnT2S5d01nFT-ss'
 };
