@@ -96,7 +96,7 @@ window.EA_CONFIG = { supabaseUrl: '', supabaseKey: '', vapidPublica: '', simulac
     f.setAttribute('role', 'region');
     f.setAttribute('aria-label', 'Simulação');
     f.innerHTML =
-      '<div class="sim-in"><p><b>Simulação</b> · o sistema em <span id="sim-dia"></span>, com dados de exemplo. Nada aqui vai para o banco.</p>' +
+      '<div class="sim-in"><p><b>Simulação:</b> o sistema em <span id="sim-dia"></span>, com dados de exemplo. Nada aqui vai para o banco.</p>' +
       `<form id="sim-form"><label for="sim-data">Ver em</label><input type="date" id="sim-data" min="${INICIO}" max="${FIM}"><button type="submit" class="b">Ver</button></form>` +
       '<a href="./">Sair da simulação</a></div>';
     f.querySelector('#sim-dia').textContent = br(dia);
