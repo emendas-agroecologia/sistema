@@ -1,6 +1,6 @@
 /* Emendas Agroecologia — guarda o sistema no aparelho para abrir e lançar sem internet (o que se lança vai pela fila quando a conexão volta).
    Suba VERSAO a cada mudança em js/, css/ ou index.html (o montar.js põe a mesma no ?v= da página). */
-const VERSAO = 'ea-v54';
+const VERSAO = 'ea-v55';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -14,9 +14,9 @@ const ARQUIVOS = [
   'assets/icone.svg',
   'assets/app-apple-180.png',
   'manifest.webmanifest?v=2',
-  'assets/fontes/barlow-latin-400-normal.woff2',
-  'assets/fontes/barlow-latin-600-normal.woff2',
-  'assets/fontes/barlow-latin-700-normal.woff2'
+  'assets/fontes/atkinson-hyperlegible-next-latin-400-normal.woff2',
+  'assets/fontes/atkinson-hyperlegible-next-latin-600-normal.woff2',
+  'assets/fontes/bricolage-grotesque-latin-600-normal.woff2'
 ];
 self.addEventListener('install', e =>
   e.waitUntil(
