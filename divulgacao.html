@@ -177,8 +177,19 @@ section.bloco.fundo{background:var(--fundo-2)}
 /* cartões: luz que segue o mouse e inclinação */
 .cartao{position:relative;background:var(--fundo);padding:32px 32px 32px;overflow:hidden;transition:background .2s,transform .2s}
 .fundo .cartao{background:var(--fundo-2)}
-.cartao::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--folha);transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.cartao:hover::after{transform:scaleX(1)}
+.cartao::after{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--folha);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.cartao::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--folha) 14%,transparent),transparent 70%)}
+.cartao .n,.cartao h3{transition:transform .2s ease,color .2s}
+@media (hover:hover) and (pointer:fine){
+  .cartao:hover{background:var(--fundo-2)}
+  .fundo .cartao:hover{background:var(--fundo)}
+  .cartao:hover::after{transform:scaleX(1)}
+  .cartao:hover::before{opacity:1}
+  .cartao:hover .n{transform:translateX(6px)}
+  .cartao:hover h3{color:var(--folha)}
+}
+@media (prefers-reduced-motion:reduce){.cartao,.cartao::after,.cartao::before,.cartao .n,.cartao h3{transition:none}.cartao:hover .n{transform:none}}
 .cartao h3{font-size:var(--t-xl);letter-spacing:-.01em;margin-bottom:12px;position:relative}
 .cartao p{color:var(--claro-2);font-size:var(--t-base);position:relative}
 .cartao .n{display:block;font-size:var(--t-sm);font-weight:600;color:var(--folha);margin-bottom:16px;position:relative}
@@ -459,7 +470,7 @@ footer .pe-l{margin:0;max-width:none;font-size:var(--t-sm);line-height:1.5}
       <div class="pq">
         <div class="pq-c rev" id="equipe"><h3>Equipe de campo</h3><p class="pq-s">Registrar rápido e sem refazer.</p><ul><li><b>Visita com posição e fotos</b>A posição entra sozinha, com as fotos do que foi feito.</li><li><b>Kit, manejo e venda</b>Entrega dos kits, plano de manejo, criações e a venda do que sobra.</li><li><b>Oficinas com presença</b>Cada pessoa contada uma vez, sem repetir ninguém.</li></ul></div>
         <div class="pq-c rev" id="gestao" style="--atraso:.06s"><h3>Gestão das emendas</h3><p class="pq-s">Metas, pagamentos e prestação de contas num lugar só.</p><ul><li><b>Metas em tempo real</b>Cada visita, kit e oficina conta na meta, com o previsto até hoje.</li><li><b>Pagamento com aval</b>Quem pede não dá o próprio aval; o pago entra pela planilha da FUNCERN.</li><li><b>Relatório pronto</b>Metas, atividades e financeiro do mês, em PDF.</li></ul></div>
-        <div class="pq-c rev" id="parceiros" style="--atraso:.12s"><h3>Parceiros e ministério</h3><p class="pq-s">Transparência, sem expor ninguém.</p><ul><li><b>MDA em tempo real</b>SAF e SEAB consultam metas, financeiro e relatórios, sem nome nem CPF.</li><li><b>Fiscal do contrato</b>Acompanha a execução e os pagamentos com o mesmo número da equipe.</li><li><b>Cada perfil, o seu painel</b>Coordenação, núcleos, técnicos, auxiliar, bolsistas, fiscal e MDA.</li></ul></div>
+        <div class="pq-c rev" id="parceiros" style="--atraso:.12s"><h3>Parceiros e ministério</h3><p class="pq-s">Transparência, sem expor ninguém.</p><ul><li><b>MDA em tempo real</b>SAF e SEAB consultam metas, financeiro e relatórios, sem nome nem CPF.</li><li><b>Cada perfil, o seu painel</b>Coordenação, núcleos, técnicos, auxiliar, bolsistas, fiscal e MDA.</li></ul></div>
       </div>
       <p class="nota rev"><b>Consentimento primeiro.</b> O cadastro de cada unidade guarda o termo assinado pela família.</p>
     </div>
@@ -701,6 +712,7 @@ footer .pe-l{margin:0;max-width:none;font-size:var(--t-sm);line-height:1.5}
         var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
         c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px');
         var rx = ((y / r.height) - 0.5) * -6, ry = ((x / r.width) - 0.5) * 6;
+        if (alvo === c) return; /* cartão: só a luz; inclinar o cartão quebrava as linhas da grade */
         alvo.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
       });
     });
