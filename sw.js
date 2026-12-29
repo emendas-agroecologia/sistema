@@ -1,6 +1,6 @@
 /* Emendas Agroecologia — guarda o sistema no aparelho para abrir e lançar sem internet (o que se lança vai pela fila quando a conexão volta).
    Suba VERSAO a cada mudança em js/, css/ ou index.html (o montar.js põe a mesma no ?v= da página). */
-const VERSAO = 'ea-v58';
+const VERSAO = 'ea-v59';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -44,6 +44,21 @@ const guardar = (req, r) => {
   }
   return r;
 };
+/* a página só fica guardada se for desta versão: a página de uma versão nova, guardada pelo service worker antigo, pedia arquivos que o
+   cache antigo não tem, e sem internet o sistema ficava em "Abrindo…" para sempre (auditoria de 26/12). A página nova fica para o
+   service worker novo guardar quando ele se instalar. O config.js não tem versão: guarda como antes. */
+const guardarPagina = (req, r) => {
+  if (!(r && r.ok && !r.redirected && r.type === 'basic')) return r;
+  if (/\/js\/config\.js$/.test(new URL(req.url).pathname)) return guardar(req, r);
+  const c = r.clone();
+  c.text()
+    .then(t => {
+      if (t.indexOf('?v=' + VERSAO) >= 0)
+        caches.open(VERSAO).then(x => x.put(req, new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+    })
+    .catch(() => {});
+  return r;
+};
 /* a página: internet com prazo de 3 s (pega versão nova); sem sinal, abre a guardada */
 const comPrazo = (req, ms) =>
   new Promise((ok, falha) => {
@@ -61,7 +76,7 @@ const comPrazo = (req, ms) =>
     fetch(req)
       .then(r => {
         clearTimeout(t);
-        guardar(req, r);
+        guardarPagina(req, r);
         if (!feito) {
           feito = true;
           ok(r);
